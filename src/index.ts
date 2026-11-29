@@ -146,7 +146,8 @@ export class Connector implements ConnectorInterface {
                 signal,
                 options.chunkSize,
                 options.mimeType,
-                declaredReadingConfig?.encodingId ?? options.encodingId
+                declaredReadingConfig?.encodingId ?? options.encodingId,
+                options.canReuseBytes
             );
             return await buildPreviewObjectResult({
                 asAt,

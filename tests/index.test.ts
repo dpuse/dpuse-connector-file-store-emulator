@@ -441,11 +441,11 @@ describe('Connector', () => {
             tools.byName['file-previewer'] = { previewFile };
             const previewObjectResult = { dataFormatId: 'dtv' };
             shared.buildPreviewObjectResult.mockResolvedValue(previewObjectResult);
-            const options = buildPreviewOptions({ chunkSize: 4096, dataFormatId: 'dtv', encodingId: 'utf-8', mimeType: 'text/csv', parserId: 'dpuse-tool-adaltas-csv-parser' });
+            const options = buildPreviewOptions({ canReuseBytes: true, chunkSize: 4096, dataFormatId: 'dtv', encodingId: 'utf-8', mimeType: 'text/csv', parserId: 'dpuse-tool-adaltas-csv-parser' });
             const connector = createConnector();
 
             expect(await connector.previewObject(options)).toBe(previewObjectResult);
-            expect(previewFile).toHaveBeenCalledWith(`${URL_PREFIX}${OBJECT_PATH}`, expect.any(AbortSignal), 4096, 'text/csv', 'utf-8');
+            expect(previewFile).toHaveBeenCalledWith(`${URL_PREFIX}${OBJECT_PATH}`, expect.any(AbortSignal), 4096, 'text/csv', 'utf-8', true);
             expect(shared.buildPreviewObjectResult).toHaveBeenCalledWith(
                 expect.objectContaining({
                     declaredColumnConfigs: undefined,
@@ -466,7 +466,7 @@ describe('Connector', () => {
             await createConnector().previewObject(buildPreviewOptions({ dataFormatId: 'json', encodingId: 'utf-16le', path: PEOPLE_PATH, valueDelimiterId: ';' }));
 
             expect(fetchMock).toHaveBeenCalledWith(PEOPLE_RESOURCE_URL, expect.objectContaining({ signal: expect.any(AbortSignal) as AbortSignal }));
-            expect(previewFile).toHaveBeenCalledWith(`${URL_PREFIX}${PEOPLE_PATH}`, expect.any(AbortSignal), undefined, undefined, 'utf-8');
+            expect(previewFile).toHaveBeenCalledWith(`${URL_PREFIX}${PEOPLE_PATH}`, expect.any(AbortSignal), undefined, undefined, 'utf-8', false);
             expect(shared.buildPreviewObjectResult).toHaveBeenCalledWith(
                 expect.objectContaining({
                     declaredColumnConfigs: PEOPLE_COLUMN_CONFIGS,
@@ -508,7 +508,7 @@ describe('Connector', () => {
 
             await createConnector().previewObject(buildPreviewOptions({ path: '/Type Samples/people.csv' }));
 
-            expect(previewFile).toHaveBeenCalledWith(`${URL_PREFIX}/Type Samples/people.csv`, expect.any(AbortSignal), undefined, undefined, undefined);
+            expect(previewFile).toHaveBeenCalledWith(`${URL_PREFIX}/Type Samples/people.csv`, expect.any(AbortSignal), undefined, undefined, undefined, false);
         });
 
         it('hands on the part of a nested file the user chose to read as the table', async () => {
@@ -745,6 +745,7 @@ function buildListStructureOptions(overrides: Partial<ListObjectStructureEntries
 
 function buildPreviewOptions(overrides: Partial<PreviewObjectOptions> = {}): PreviewObjectOptions {
     return {
+        canReuseBytes: false,
         chunkSize: undefined,
         dataFormatId: undefined,
         encodingId: undefined,

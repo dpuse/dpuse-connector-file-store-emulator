@@ -1,5 +1,5 @@
 {
-  "version": "1.0.386",
+  "version": "1.0.387",
   "name": "@dpuse/dpuse-connector-file-store-emulator",
   "dependencies": {
     "@dpuse/dpuse-development": {
@@ -125,7 +125,7 @@
           }
         },
         "@dpuse/dpuse-shared": {
-          "version": "1.0.259"
+          "version": "1.0.260"
         },
         "npm-check-updates": {
           "version": "23.1.1",
@@ -201,8 +201,8 @@
       }
     },
     "@dpuse/dpuse-shared": {
-      "version": "1.0.259",
-      "resolved": "https://registry.npmjs.org/@dpuse/dpuse-shared/-/dpuse-shared-1.0.259.tgz",
+      "version": "1.0.260",
+      "resolved": "https://registry.npmjs.org/@dpuse/dpuse-shared/-/dpuse-shared-1.0.260.tgz",
       "overridden": false,
       "dependencies": {
         "file-type": {
@@ -276,7 +276,7 @@
       "overridden": false,
       "dependencies": {
         "@dpuse/dpuse-shared": {
-          "version": "1.0.259"
+          "version": "1.0.260"
         },
         "csv-parse": {
           "version": "7.0.3",
@@ -291,7 +291,7 @@
       "overridden": false,
       "dependencies": {
         "@dpuse/dpuse-shared": {
-          "version": "1.0.259"
+          "version": "1.0.260"
         }
       }
     },
@@ -2328,8 +2328,8 @@
       }
     },
     "wrangler": {
-      "version": "4.169.0",
-      "resolved": "https://registry.npmjs.org/wrangler/-/wrangler-4.169.0.tgz",
+      "version": "4.169.1",
+      "resolved": "https://registry.npmjs.org/wrangler/-/wrangler-4.169.1.tgz",
       "overridden": false,
       "dependencies": {
         "@cloudflare/kv-asset-handler": {
@@ -2352,8 +2352,8 @@
         },
         "@cloudflare/workers-types": {},
         "@cloudflare/workers-utils": {
-          "version": "0.58.0",
-          "resolved": "https://registry.npmjs.org/@cloudflare/workers-utils/-/workers-utils-0.58.0.tgz",
+          "version": "0.59.0",
+          "resolved": "https://registry.npmjs.org/@cloudflare/workers-utils/-/workers-utils-0.59.0.tgz",
           "overridden": false,
           "dependencies": {
             "@cspotcode/source-map-support": {
@@ -2684,8 +2684,8 @@
           "version": "2.3.3"
         },
         "miniflare": {
-          "version": "5.20261127.0-beta",
-          "resolved": "https://registry.npmjs.org/miniflare/-/miniflare-5.20261127.0-beta.tgz",
+          "version": "5.20261127.1-beta",
+          "resolved": "https://registry.npmjs.org/miniflare/-/miniflare-5.20261127.1-beta.tgz",
           "overridden": false,
           "dependencies": {
             "@cspotcode/source-map-support": {
