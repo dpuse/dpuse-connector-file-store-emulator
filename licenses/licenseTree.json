@@ -1,5 +1,5 @@
 {
-  "version": "1.0.389",
+  "version": "1.0.390",
   "name": "@dpuse/dpuse-connector-file-store-emulator",
   "dependencies": {
     "@dpuse/dpuse-development": {
