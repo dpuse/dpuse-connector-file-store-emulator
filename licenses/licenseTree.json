@@ -1,5 +1,5 @@
 {
-  "version": "1.0.387",
+  "version": "1.0.388",
   "name": "@dpuse/dpuse-connector-file-store-emulator",
   "dependencies": {
     "@dpuse/dpuse-development": {
@@ -125,7 +125,7 @@
           }
         },
         "@dpuse/dpuse-shared": {
-          "version": "1.0.260"
+          "version": "1.0.262"
         },
         "npm-check-updates": {
           "version": "23.1.1",
@@ -201,8 +201,8 @@
       }
     },
     "@dpuse/dpuse-shared": {
-      "version": "1.0.260",
-      "resolved": "https://registry.npmjs.org/@dpuse/dpuse-shared/-/dpuse-shared-1.0.260.tgz",
+      "version": "1.0.262",
+      "resolved": "https://registry.npmjs.org/@dpuse/dpuse-shared/-/dpuse-shared-1.0.262.tgz",
       "overridden": false,
       "dependencies": {
         "file-type": {
@@ -271,12 +271,12 @@
       }
     },
     "@dpuse/dpuse-tool-adaltas-csv-parser": {
-      "version": "1.0.137",
-      "resolved": "https://registry.npmjs.org/@dpuse/dpuse-tool-adaltas-csv-parser/-/dpuse-tool-adaltas-csv-parser-1.0.137.tgz",
+      "version": "1.0.139",
+      "resolved": "https://registry.npmjs.org/@dpuse/dpuse-tool-adaltas-csv-parser/-/dpuse-tool-adaltas-csv-parser-1.0.139.tgz",
       "overridden": false,
       "dependencies": {
         "@dpuse/dpuse-shared": {
-          "version": "1.0.260"
+          "version": "1.0.262"
         },
         "csv-parse": {
           "version": "7.0.3",
@@ -286,12 +286,12 @@
       }
     },
     "@dpuse/dpuse-tool-rust-csv-core-parser": {
-      "version": "1.0.127",
-      "resolved": "https://registry.npmjs.org/@dpuse/dpuse-tool-rust-csv-core-parser/-/dpuse-tool-rust-csv-core-parser-1.0.127.tgz",
+      "version": "1.0.129",
+      "resolved": "https://registry.npmjs.org/@dpuse/dpuse-tool-rust-csv-core-parser/-/dpuse-tool-rust-csv-core-parser-1.0.129.tgz",
       "overridden": false,
       "dependencies": {
         "@dpuse/dpuse-shared": {
-          "version": "1.0.260"
+          "version": "1.0.262"
         }
       }
     },
@@ -1379,8 +1379,8 @@
           }
         },
         "cross-spawn": {
-          "version": "7.0.6",
-          "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.6.tgz",
+          "version": "7.1.2",
+          "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz",
           "overridden": false,
           "dependencies": {
             "path-key": {
@@ -2006,19 +2006,19 @@
               }
             },
             "vite": {
-              "version": "8.4.0"
+              "version": "8.4.1"
             },
             "webpack": {}
           }
         },
         "vite": {
-          "version": "8.4.0"
+          "version": "8.4.1"
         }
       }
     },
     "vite": {
-      "version": "8.4.0",
-      "resolved": "https://registry.npmjs.org/vite/-/vite-8.4.0.tgz",
+      "version": "8.4.1",
+      "resolved": "https://registry.npmjs.org/vite/-/vite-8.4.1.tgz",
       "overridden": false,
       "dependencies": {
         "@types/node": {
@@ -2261,7 +2261,7 @@
             },
             "msw": {},
             "vite": {
-              "version": "8.4.0"
+              "version": "8.4.1"
             }
           }
         },
@@ -2318,7 +2318,7 @@
           "version": "0.2.17"
         },
         "vite": {
-          "version": "8.4.0"
+          "version": "8.4.1"
         },
         "why-is-node-running": {
           "version": "3.2.1",
@@ -2328,8 +2328,8 @@
       }
     },
     "wrangler": {
-      "version": "4.169.1",
-      "resolved": "https://registry.npmjs.org/wrangler/-/wrangler-4.169.1.tgz",
+      "version": "4.170.0",
+      "resolved": "https://registry.npmjs.org/wrangler/-/wrangler-4.170.0.tgz",
       "overridden": false,
       "dependencies": {
         "@cloudflare/kv-asset-handler": {
@@ -2346,14 +2346,14 @@
               "version": "2.0.0-rc.24"
             },
             "workerd": {
-              "version": "1.20261127.1"
+              "version": "1.20261129.1"
             }
           }
         },
         "@cloudflare/workers-types": {},
         "@cloudflare/workers-utils": {
-          "version": "0.59.0",
-          "resolved": "https://registry.npmjs.org/@cloudflare/workers-utils/-/workers-utils-0.59.0.tgz",
+          "version": "0.60.0",
+          "resolved": "https://registry.npmjs.org/@cloudflare/workers-utils/-/workers-utils-0.60.0.tgz",
           "overridden": false,
           "dependencies": {
             "@cspotcode/source-map-support": {
@@ -2684,8 +2684,8 @@
           "version": "2.3.3"
         },
         "miniflare": {
-          "version": "5.20261127.1-beta",
-          "resolved": "https://registry.npmjs.org/miniflare/-/miniflare-5.20261127.1-beta.tgz",
+          "version": "5.20261129.0-beta",
+          "resolved": "https://registry.npmjs.org/miniflare/-/miniflare-5.20261129.0-beta.tgz",
           "overridden": false,
           "dependencies": {
             "@cspotcode/source-map-support": {
@@ -2752,7 +2752,7 @@
               "version": "7.30.2"
             },
             "workerd": {
-              "version": "1.20261127.1"
+              "version": "1.20261129.1"
             },
             "ws": {
               "version": "8.21.0",
@@ -2854,14 +2854,14 @@
           }
         },
         "workerd": {
-          "version": "1.20261127.1",
-          "resolved": "https://registry.npmjs.org/workerd/-/workerd-1.20261127.1.tgz",
+          "version": "1.20261129.1",
+          "resolved": "https://registry.npmjs.org/workerd/-/workerd-1.20261129.1.tgz",
           "overridden": false,
           "dependencies": {
             "@cloudflare/workerd-darwin-64": {},
             "@cloudflare/workerd-darwin-arm64": {
-              "version": "1.20261127.1",
-              "resolved": "https://registry.npmjs.org/@cloudflare/workerd-darwin-arm64/-/workerd-darwin-arm64-1.20261127.1.tgz",
+              "version": "1.20261129.1",
+              "resolved": "https://registry.npmjs.org/@cloudflare/workerd-darwin-arm64/-/workerd-darwin-arm64-1.20261129.1.tgz",
               "overridden": false
             },
             "@cloudflare/workerd-linux-64": {},
