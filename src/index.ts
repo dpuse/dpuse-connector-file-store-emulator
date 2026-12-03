@@ -137,10 +137,13 @@ export class Connector implements ConnectorInterface {
             const startedAt = performance.now();
 
             // A file's resource says how it is read, in place of the user's choices and of detection. A file without one is
-            // read as the user chose, or as detected.
+            // read as the user chose, or as detected. Finding it is waiting for data, and loading the previewer is getting
+            // ready, so the first audit reports each in its own part.
             const tableResource = await this.findTableResource(options.path, signal);
             const declaredReadingConfig = tableResource?.declaredReadingConfig;
+            const sourceWaitDuration = performance.now() - startedAt;
             const filePreviewerTool = await loadTool<FilePreviewerInterface>(this.toolConfigs, 'file-previewer');
+            const startDuration = performance.now() - startedAt - sourceWaitDuration;
             const filePreview = await filePreviewerTool.previewFile(
                 `${URL_PREFIX}${options.path}`,
                 signal,
@@ -163,6 +166,8 @@ export class Connector implements ConnectorInterface {
                     structurePath: options.structurePath,
                     valueDelimiterId: options.valueDelimiterId // Replaced by the resource's delimiter, when it gives one.
                 },
+                sourceWaitDuration,
+                startDuration,
                 startedAt,
                 toolConfigs: this.toolConfigs
             });
@@ -176,8 +181,10 @@ export class Connector implements ConnectorInterface {
         const signal = resolveRequestSignal(options);
 
         try {
+            const requestStartedAt = performance.now();
             const stream = await fetchObjectStream(options.path, signal);
-            return yield* retrieveRecordsWithParser({ options, signal, stream, toolConfigs: this.toolConfigs });
+            const requestWaitDuration = performance.now() - requestStartedAt; // Opening the item is waiting for data.
+            return yield* retrieveRecordsWithParser({ options, requestWaitDuration, signal, stream, toolConfigs: this.toolConfigs });
         } catch (error) {
             throw normalizeToError(error);
         }
