@@ -1,5 +1,5 @@
 {
-  "version": "1.0.392",
+  "version": "1.0.393",
   "name": "@dpuse/dpuse-connector-file-store-emulator",
   "dependencies": {
     "@dpuse/dpuse-development": {
@@ -125,7 +125,7 @@
           }
         },
         "@dpuse/dpuse-shared": {
-          "version": "1.0.266"
+          "version": "1.0.268"
         },
         "npm-check-updates": {
           "version": "23.1.1",
@@ -201,8 +201,8 @@
       }
     },
     "@dpuse/dpuse-shared": {
-      "version": "1.0.266",
-      "resolved": "https://registry.npmjs.org/@dpuse/dpuse-shared/-/dpuse-shared-1.0.266.tgz",
+      "version": "1.0.268",
+      "resolved": "https://registry.npmjs.org/@dpuse/dpuse-shared/-/dpuse-shared-1.0.268.tgz",
       "overridden": false,
       "dependencies": {
         "file-type": {
@@ -276,7 +276,7 @@
       "overridden": false,
       "dependencies": {
         "@dpuse/dpuse-shared": {
-          "version": "1.0.266"
+          "version": "1.0.268"
         },
         "csv-parse": {
           "version": "7.0.3",
@@ -291,7 +291,7 @@
       "overridden": false,
       "dependencies": {
         "@dpuse/dpuse-shared": {
-          "version": "1.0.266"
+          "version": "1.0.268"
         }
       }
     },

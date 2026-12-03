@@ -685,6 +685,7 @@ describe('Connector', () => {
                     declaredColumnConfigs: undefined,
                     onProgress: chunk,
                     options,
+                    requestWaitDuration: expect.any(Number) as number, // Finding the resource and opening the item, which count as waiting for data.
                     stream: body,
                     toolConfigs: []
                 })
