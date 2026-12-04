@@ -55,7 +55,7 @@ const JSON_PATH = '/orders.json';
 const FILE_STORE_INDEX = {
     '': [
         { childCount: 2, id: 'encodingSamplesId', name: 'Encoding Samples', typeId: 'folder' },
-        { id: 'wdiDataId', lastModifiedAt: 1_700_000_000_000, mimeType: 'text/csv', name: 'WDI_Data.csv', size: 0, typeId: 'object' }
+        { description: 'World Development Indicators.', id: 'wdiDataId', lastModifiedAt: 1_700_000_000_000, mimeType: 'text/csv', name: 'WDI_Data.csv', size: 0, typeId: 'object' }
     ],
     '/Encoding Samples': [
         { id: 'asciiId', lastModifiedAt: 1_700_000_000_000, mimeType: 'text/plain', name: 'ascii.txt', size: 900, typeId: 'object' },
@@ -272,7 +272,7 @@ describe('Connector', () => {
                     },
                     {
                         childCount: undefined,
-                        description: '',
+                        description: 'World Development Indicators.', // From the index. The folder has none, so its description is empty.
                         extension: 'csv',
                         folderPath: '',
                         icon: null,

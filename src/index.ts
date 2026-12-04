@@ -15,7 +15,8 @@ import type { RetrieveRecordsSummary, StructureIndex, StructureLocator, ToolConf
 // ── Types ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 type FileStoreIndexEntry =
-    { typeId: 'folder'; childCount: number; id: string; name: string } | { typeId: 'object'; id: string; lastModifiedAt: number; mimeType: string; name: string; size: number };
+    | { typeId: 'folder'; childCount: number; description?: string; id: string; name: string }
+    | { typeId: 'object'; description?: string; id: string; lastModifiedAt: number; mimeType: string; name: string; size: number };
 type FileStoreIndex = Record<string, FileStoreIndexEntry[]>;
 type TableResource = ReturnType<typeof readTableSchema>;
 
@@ -111,11 +112,20 @@ export class Connector implements ConnectorInterface {
         const connectionNodeConfigs: ConnectionNodeConfig[] = listedNodes.map((folderNode) => {
             if (folderNode.typeId === 'object') {
                 const hasResource = describedFileStems.has(extractPathWithoutExtension(folderNode.name) ?? folderNode.name);
-                return constructObjectNodeConfig(options.folderPath, folderNode.id, folderNode.name, folderNode.lastModifiedAt, folderNode.size, folderNode.mimeType, hasResource);
+                return constructObjectNodeConfig(
+                    options.folderPath,
+                    folderNode.id,
+                    folderNode.name,
+                    folderNode.lastModifiedAt,
+                    folderNode.size,
+                    folderNode.mimeType,
+                    hasResource,
+                    folderNode.description
+                );
             }
             const childNodes = fileStoreIndex[`${options.folderPath}/${folderNode.name}`];
             const childCount = childNodes == null ? folderNode.childCount : selectListedNodes(childNodes).listedNodes.length;
-            return constructFolderNodeConfig(options.folderPath, folderNode.id, folderNode.name, childCount);
+            return constructFolderNodeConfig(options.folderPath, folderNode.id, folderNode.name, childCount, folderNode.description);
         });
         return { cursor: undefined, isMore: false, connectionNodeConfigs, totalCount: connectionNodeConfigs.length };
     }
@@ -279,10 +289,11 @@ function constructByteSkipper(byteCount: number): TransformStream<Uint8Array, Ui
     });
 }
 
-function constructFolderNodeConfig(folderPath: string, id: string, name: string, childCount: number): ConnectionNodeConfig {
+// The index's description, when it has one, says what the folder holds.
+function constructFolderNodeConfig(folderPath: string, id: string, name: string, childCount: number, description = ''): ConnectionNodeConfig {
     return {
         childCount,
-        description: '',
+        description,
         extension: undefined,
         folderPath,
         icon: null,
@@ -304,13 +315,14 @@ function constructObjectNodeConfig(
     lastModifiedAt: number,
     size: number,
     mimeType: string,
-    hasResource: boolean
+    hasResource: boolean,
+    description = ''
 ): ConnectionNodeConfig {
     const name = extractPathWithoutExtension(fullName) ?? '';
     const extension = extractExtensionFromPath(fullName);
     return {
         childCount: undefined,
-        description: '',
+        description,
         extension,
         folderPath,
         icon: hasResource ? DESCRIBED_FILE_ICON : null,
