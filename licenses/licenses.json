@@ -1,11 +1,4 @@
 {
-    "@dpuse/dpuse-shared@1.0.269": {
-        "licenses": "MIT",
-        "repository": "https://github.com/dpuse/dpuse-shared",
-        "publisher": "Jonathan Terrell",
-        "path": "node_modules/@dpuse/dpuse-shared",
-        "licenseFile": "downloads/@dpuse/dpuse-shared@1.0.269-LICENSE.txt"
-    },
     "valibot@1.6.0": {
         "licenses": "MIT",
         "repository": "https://github.com/open-circle/valibot",
