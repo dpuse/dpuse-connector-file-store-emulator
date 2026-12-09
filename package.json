@@ -64,7 +64,7 @@
         "@dpuse/dpuse-shared": "^1.0.269"
     },
     "devDependencies": {
-        "@dpuse/dpuse-development": "^1.1.105",
+        "@dpuse/dpuse-development": "^1.1.111",
         "@dpuse/dpuse-tool-adaltas-csv-parser": "^1.0.141",
         "@dpuse/dpuse-tool-rust-csv-core-parser": "^1.0.131",
         "@dpuse/eslint-config-dpuse": "^1.1.110",
