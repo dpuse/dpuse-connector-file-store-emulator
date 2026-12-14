@@ -61,7 +61,7 @@
         "test": "node -e \"import('@dpuse/dpuse-development').then(m => m.testProject())\""
     },
     "dependencies": {
-        "@dpuse/dpuse-shared": "^1.0.269"
+        "@dpuse/dpuse-shared": "^1.0.275"
     },
     "devDependencies": {
         "@dpuse/dpuse-development": "^1.1.114",
