@@ -61,10 +61,10 @@
         "test": "node -e \"import('@dpuse/dpuse-development').then(m => m.testProject())\""
     },
     "dependencies": {
-        "@dpuse/dpuse-shared": "^1.0.275"
+        "@dpuse/dpuse-shared": "^1.0.276"
     },
     "devDependencies": {
-        "@dpuse/dpuse-development": "^1.1.114",
+        "@dpuse/dpuse-development": "^1.1.117",
         "@dpuse/dpuse-tool-adaltas-csv-parser": "^1.0.141",
         "@dpuse/dpuse-tool-rust-csv-core-parser": "^1.0.131",
         "@dpuse/eslint-config-dpuse": "^1.1.110",
