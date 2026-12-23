@@ -56,6 +56,7 @@ export class Connector implements ConnectorInterface {
             const stream = await fetchObjectStream(options.path, signal);
             const requestWaitDuration = performance.now() - requestStartedAt; // Finding the resource and opening the item are waiting for data.
             return await auditObjectContentWithParser({
+                completeStreamAudit: this.connectorUtilities.completeStreamAudit,
                 constructColumnAuditor: this.connectorUtilities.constructColumnAuditor,
                 declaredColumnConfigs: tableResource?.declaredColumnConfigs,
                 onProgress: chunk,
