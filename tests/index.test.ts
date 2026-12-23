@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, type Mock, vi } from 'vitest';
 // ── DPUse Framework
 import type { AuditObjectContentOptions, ConnectorActionName, DeclaredColumnConfig, GetObjectOptions } from '@dpuse/dpuse-shared';
 import type { IndexObjectStructureOptions, ListObjectStructureEntriesOptions } from '@dpuse/dpuse-shared';
-import type { ParsedRecordsChunk, PreviewObjectOptions, RetrieveRecordsOptions, RetrieveRecordsSummary } from '@dpuse/dpuse-shared';
+import type { ParsedRecordsChunk, PreviewObjectOptions, RetrieveRecordsChunk, RetrieveRecordsOptions, RetrieveRecordsSummary } from '@dpuse/dpuse-shared';
 
 // ── Local Framework
 import config from '~/config.json';
@@ -635,7 +635,7 @@ describe('Connector', () => {
             const options = buildRetrieveOptions({ parserId: 'dpuse-tool-adaltas-csv-parser' });
             const retrieval = createConnector().retrieveRecords(options);
 
-            const receivedChunks: ParsedRecordsChunk[] = [];
+            const receivedChunks: RetrieveRecordsChunk[] = [];
             let result = await retrieval.next();
             while (result.done !== true) {
                 receivedChunks.push(result.value);
