@@ -37,11 +37,9 @@ const DESCRIBED_FILE_ICON_DARK = buildDescribedFileIcon('#a1a1aa', '#4ade80');
 
 export class Connector implements ConnectorInterface {
     private pendingFileStoreIndex: Promise<FileStoreIndex> | undefined; // The file store index, loaded on first use.
-    private readonly connectorUtilities: ConnectorUtilities;
     private readonly toolConfigs;
 
-    constructor(connectorUtilities: ConnectorUtilities, toolConfigs: ToolConfig[]) {
-        this.connectorUtilities = connectorUtilities;
+    constructor(_connectorUtilities: ConnectorUtilities, toolConfigs: ToolConfig[]) {
         this.toolConfigs = toolConfigs;
     }
 
@@ -56,8 +54,6 @@ export class Connector implements ConnectorInterface {
             const stream = await fetchObjectStream(options.path, signal);
             const requestWaitDuration = performance.now() - requestStartedAt; // Finding the resource and opening the item are waiting for data.
             return await auditObjectContentWithParser({
-                completeStreamAudit: this.connectorUtilities.completeStreamAudit,
-                constructColumnAuditor: this.connectorUtilities.constructColumnAuditor,
                 declaredColumnConfigs: tableResource?.declaredColumnConfigs,
                 onProgress: chunk,
                 options,
@@ -171,7 +167,6 @@ export class Connector implements ConnectorInterface {
                 declaredColumnConfigs: tableResource?.declaredColumnConfigs,
                 declaredReadingConfig,
                 filePreview,
-                inferDataTypes: this.connectorUtilities.inferDataTypes,
                 readingChoiceConfig: {
                     dataFormatId: options.dataFormatId,
                     encodingId: options.encodingId,
