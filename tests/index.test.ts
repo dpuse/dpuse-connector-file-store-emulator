@@ -2,6 +2,7 @@
 import { afterEach, describe, expect, it, type Mock, vi } from 'vitest';
 
 // ── DPUse Framework
+import type { DelimitedTextReadingConfig } from '@dpuse/dpuse-shared';
 import type { AuditObjectContentOptions, ConnectorActionName, ConnectorUtilities, DeclaredColumnConfig, GetObjectOptions } from '@dpuse/dpuse-shared';
 import type { IndexObjectStructureOptions, ListObjectStructureEntriesOptions } from '@dpuse/dpuse-shared';
 import type { ParsedRecordsChunk, PreviewObjectOptions, RetrieveRecordsChunk, RetrieveRecordsOptions, RetrieveRecordsSummary } from '@dpuse/dpuse-shared';
@@ -182,6 +183,22 @@ const OPERATIONS: Operation[] = [
     }
 ];
 const ABORTABLE_OPERATIONS = OPERATIONS.filter((operation): operation is AbortableOperation => operation.holdUntil !== undefined);
+
+// How the user chose to read delimited text, which a preview hands on with their other choices.
+const DELIMITED_TEXT_READING_CONFIG: DelimitedTextReadingConfig = {
+    commentCharacter: '#',
+    escapeCharacter: undefined,
+    hasRelaxedQuotes: false,
+    maxRecordLength: undefined,
+    quoteCharacter: "'",
+    recordDelimiter: undefined,
+    recordLimit: 100,
+    shouldSkipEmptyLines: true,
+    shouldSkipEmptyRecords: false,
+    skippedLineCount: 2,
+    trimSpacesId: 'both',
+    unevenRecordsId: 'keep'
+};
 
 // ── Tests ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -442,7 +459,7 @@ describe('Connector', () => {
             tools.byName['file-previewer'] = { previewFile };
             const previewObjectResult = { dataFormatId: 'dtv' };
             shared.buildPreviewObjectResult.mockResolvedValue(previewObjectResult);
-            const options = buildPreviewOptions({ canReuseBytes: true, chunkSize: 4096, dataFormatId: 'dtv', encodingId: 'utf-8', mimeType: 'text/csv', parserId: 'dpuse-tool-adaltas-csv-parser' });
+            const options = buildPreviewOptions({ canReuseBytes: true, chunkSize: 4096, dataFormatId: 'dtv', delimitedTextReadingConfig: DELIMITED_TEXT_READING_CONFIG, encodingId: 'utf-8', mimeType: 'text/csv', parserId: 'dpuse-tool-adaltas-csv-parser' });
             const connector = createConnector();
 
             expect(await connector.previewObject(options)).toBe(previewObjectResult);
@@ -452,7 +469,7 @@ describe('Connector', () => {
                     declaredColumnConfigs: undefined,
                     declaredReadingConfig: undefined,
                     filePreview,
-                    readingChoiceConfig: expect.objectContaining({ parserId: 'dpuse-tool-adaltas-csv-parser' }) as unknown,
+                    readingChoiceConfig: expect.objectContaining({ delimitedTextReadingConfig: DELIMITED_TEXT_READING_CONFIG, parserId: 'dpuse-tool-adaltas-csv-parser' }) as unknown,
                     sourceWaitDuration: expect.any(Number) as number, // Finding the resource, for the first audit's wait.
                     startDuration: expect.any(Number) as number, // Loading the previewer, for the first audit's start.
                     toolConfigs: []
