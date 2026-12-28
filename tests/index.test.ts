@@ -558,7 +558,7 @@ describe('Connector', () => {
             const structureIndex = { byteCount: 30, nodes: [] };
             shared.indexObjectStructureWithParser.mockResolvedValue(structureIndex);
             const chunk = vi.fn();
-            const options = buildIndexStructureOptions({ parserId: 'dpuse-tool-streamparser-json-parser' });
+            const options = buildIndexStructureOptions({ parserId: 'dpuse-tool-streamparser-json-reader' });
 
             expect(await createConnector().indexObjectStructure(options, chunk)).toBe(structureIndex);
             expect(fetchMock).toHaveBeenCalledWith(`${URL_PREFIX}${JSON_PATH}`, expect.objectContaining({ signal: expect.any(AbortSignal) as AbortSignal }));
